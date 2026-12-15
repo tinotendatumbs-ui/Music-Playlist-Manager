@@ -1,5 +1,6 @@
 #The add function
 def add_songs():
+    print("=ADD SONGS (+)=")
     while True:
         song_id = input("Enter Song ID:")
         if song_id.strip() == "":
@@ -45,13 +46,27 @@ def add_songs():
     with open("C:/Users/ADMIN/OneDrive/Desktop/MUSIC PLAYLIST MANAGER/songs.txt","a") as file:
         file.write(",".join(full_song) +"\n")
         print("Song Added Sucessfully")
+#View Songs
+def view_songs():
+    print(f"{'Song ID':<10} {'Titlte':<20} {'Artist':<30} {'Genre':<15} {'Playlist ID':<10}")
+    print("-"*100)
+    with open("C:/Users/ADMIN/OneDrive/Desktop/MUSIC PLAYLIST MANAGER/songs.txt","r") as file:
+        for line in file:
+            if line.strip() != "":
+                fields = line.strip().split(",")
+                print(f"{fields[0]:<10}{fields[1]:<20}{fields[2]:<30}{fields[3]:<25}{fields[4]:<20}")
+
 
 #Update Song
 def update_song():
+    print("=UPDATE SONGS(+/-)=")
     while True:
         user_input = input("\nWould you like to update another song [Y/N]:")
+        print()
         if user_input.upper() == "Y":
+            view_songs()
             while True:
+                print()
                 song_id = input("Enter Song ID: ")
                 if song_id.strip() == "":
                     print("Song ID cannot be empty!")
@@ -93,13 +108,16 @@ def update_song():
                 else:
                     print("Song not found!")
         elif user_input.upper() == "N":
-            print("You have chosen to stop update")
+            print("You have chosen to stop updating songs")
             break
         else:
             print("Invalid input!")
 
 #Delete function
 def delete_song():
+    print("DELETE SONGS (-)")
+    view_songs()
+    print()
     while True:
         song_id = input("Enter Song_ID: ")
         if song_id.strip() == "":
@@ -128,22 +146,30 @@ def delete_song():
 #Song Menu
 def songs_menu():
     while True:
-        print("==SONGS MANAGER==")
-        print("1. Add Songs")
-        print("2. Update Songs")
-        print("3. Delete Songs")
-        print("4. Exit")
-        print()
-        choice = int(input("Enter Choice:"))
-        if choice == 1:
-            add_songs()
-        elif choice == 2:
-            update_song()
-        elif choice == 3:
-            delete_song()
-        elif choice == 4:
-            print("ThankYou for using songs manager")
-            break
+        try:
+            print("==WELCOME TO SONGS MANAGER==")
+            print("1. Add Songs")
+            print("2. Update Songs")
+            print("3. Delete Songs")
+            print("4. Exit")
+            print()
+            choice = int(input("Enter Choice between 1 to 4:"))
+            if choice == 1:
+                print()
+                add_songs()
+            elif choice == 2:
+                print()
+                update_song()
+            elif choice == 3:
+                print()
+                delete_song()
+            elif choice == 4:
+                print("ThankYou for using songs manager")
+                break
+            else:
+                print("Invalid Input! Menu only accepts 1,2,3,4")
+        except ValueError:
+            print("Error:Invalid Input, please enter a number between 1 to 4")
 songs_menu()
             
             
