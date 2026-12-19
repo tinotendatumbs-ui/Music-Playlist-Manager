@@ -1,0 +1,6 @@
+S01,Espresso,Sabrina Carpenter,Pop,P01
+S02,APT.,ROSE & Bruno Mars,K-Pop,P03
+S03,Snooze,SZA,R&B,P02
+S04,Lofi Study Beat,Chillhop,Lo-fi,P01
+S05,HUMBLE.,Kendrick Lamar,Hip-Hop,P02
+S06,Supernova,aespa,k-pop,P03
